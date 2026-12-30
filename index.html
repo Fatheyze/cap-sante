@@ -857,7 +857,13 @@ function viewReseaux(){const L=r=>r.map(([a,b])=>`<li><b>${a}</b> : ${b}</li>`).
   <p class="small">« 3 points d’acupression pour affiner la silhouette. Plus on les masse, plus on maigrit. Active ton énergie dès le bout des doigts. »</p><ul>
   <li><b>Point 1</b> : dans la paume, sur la base de l’index (croix sur la vidéo).</li>
   <li><b>Point 2</b> : sur le dos de la main, côté pouce. Repère-le dans le creux qui apparaît quand tu lèves le pouce.</li>
-  <li><b>Point 3</b> : sur le dos de la main, le long du trait qui descend vers le poignet. Glisse le pouce dessus 20 à 50 fois.</li></ul></details>`}
+  <li><b>Point 3</b> : sur le dos de la main, le long du trait qui descend vers le poignet. Glisse le pouce dessus 20 à 50 fois.</li></ul>
+  <span class="eyebrow">« L’arnaque des normes de santé » (post de cogitoergosum.only)</span><ul>
+  <li>1985 : glycémie à jeun supérieure à 140 mg/dL = diabète. 2003 : glycémie à jeun supérieure à 126 mg/dL = diabète. Soudain, 2 millions de diabétiques supplémentaires.</li>
+  <li>1985 : tension artérielle supérieure à 160/100 = hypertension. 2017 : tension artérielle supérieure à 130/80 = hypertension. Soudain, 30 millions de « malades » supplémentaires.</li>
+  <li>1985 : cholestérol supérieur à 280 = inquiétude. 2004 : cholestérol supérieur à 200 = inquiétude. Soudain, quasiment tout le monde a besoin de statines.</li>
+  <li>Ils ne découvrent pas des maladies. Ils les créent en changeant les normes et les définitions. Baisser le seuil, élargir le marché, vendre plus de médicaments.</li></ul>
+  <p class="small muted">À savoir : les seuils ont bien été révisés (126 mg/dL pour le diabète, fixé par l’association américaine du diabète en 1997, et 130/80 pour la tension, fixé par les cardiologues américains en 2017 ; en Europe, le seuil reste 140/90). Changer un seuil ne crée pas une maladie, et ce post n’est pas une source médicale. N’arrête aucun traitement sans l’avis de ton médecin.</p></details>`}
 function viewMedical(){const md=medical(),bp=md.bp.slice().sort((a,b)=>a.d<b.d?1:-1),last=(state.meta.labs||[]).slice().sort((a,b)=>a.date<b.date?1:-1)[0];
  let fib='';if(last&&last.asat&&last.plaq&&last.alat){const f=52*last.asat/(last.plaq*Math.sqrt(last.alat));
   fib=`<div class="stat"><span class="small muted">FIB-4 (dernier bilan, 52 ans)</span><b class="num">${f.toFixed(2)}</b><span class="small muted">${f<1.3?'Risque de fibrose faible':f<2.67?'Zone intermédiaire : un test complémentaire est utile':'Risque élevé : à voir vite avec ton médecin'}</span></div>`}

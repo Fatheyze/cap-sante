@@ -746,6 +746,7 @@ function viewSuivi(){const m=state.meta,lw=lastWeight(),bmi=lw.w/((m.height/100)
   <button class="line" data-act="addlab">Ajouter un bilan</button>
   <span class="small muted">Les normes varient selon le laboratoire. Ton médecin interprète les résultats.</span></div>
  ${viewToux()}
+ ${viewReseaux()}
  ${viewMedical()}
  ${syncHtml()}
  </div>`}
@@ -845,6 +846,13 @@ function viewToux(){const L=r=>r.map(([a,b])=>`<li><b>${a}</b>${b?` : ${b}`:''}<
   <p class="small"><b>Toux qui persiste, fièvre ou gêne pour respirer : consulte un professionnel de santé.</b></p>
   <span class="eyebrow">Début d’angine : les remèdes naturels</span><ul>${L([['Le mélange','1 c. à soupe de miel, 1 c. à café d’huile de nigelle, du citron et un peu de vinaigre.'],['Propolis','de préférence en sirop, seule ou avec du miel.'],['Immunité','un champignon adaptogène comme le cordyceps, le reishi ou le maïtake.']])}</ul>
   <p class="small"><b>Précaution : en cas de fièvre ou si ça ne passe pas en 2-3 jours, faire un test rapide en pharmacie. Une angine bactérienne se soigne par antibiotiques.</b></p></details>`}
+function viewReseaux(){const L=r=>r.map(([a,b])=>`<li><b>${a}</b> : ${b}</li>`).join('');
+ return `<details class="card"><summary>Autres contenus repérés sur les réseaux (non validés)</summary>
+  <p class="small"><b>Ces approches ne remplacent pas un avis médical. N’arrête jamais un traitement sans en parler à ton médecin.</b> Ces textes sont repris de publications, ils ne sont pas des conseils de l’appli.</p>
+  <span class="eyebrow">Thérapies controversées (post du Chou)</span><ul>${L([['Le décodage dentaire','et si une dent qui lâche n’arrivait pas par hasard ?'],['L’orthomoléculaire','deux prix Nobel, et toujours aucune reconnaissance.'],['L’autisme','le combat d’une mère qui a refusé de s’arrêter au diagnostic.'],['L’homéopathie','déremboursée, mais jamais sortie des armoires à pharmacie.']])}</ul>
+  <p class="small muted">Pour un enfant, tout changement se fait avec un professionnel de santé.</p>
+  <span class="eyebrow">Quinton et 78 Oligo (post de Sanévia)</span><ul>${L([['Hypertonic (6 ampoules par jour) et 78 Oligo (5 cl par jour, dilués)','le magnésium contribue à réduire la fatigue.'],['Isotonic (6 ampoules par jour)','le chlorure contribue à une digestion normale via l’acide chlorhydrique de l’estomac.']])}</ul>
+  <p class="small muted">Compléments alimentaires, à associer à une alimentation variée et un mode de vie sain. Eau de mer salée : en cas de doute, demande un avis médical.</p></details>`}
 function viewMedical(){const md=medical(),bp=md.bp.slice().sort((a,b)=>a.d<b.d?1:-1),last=(state.meta.labs||[]).slice().sort((a,b)=>a.date<b.date?1:-1)[0];
  let fib='';if(last&&last.asat&&last.plaq&&last.alat){const f=52*last.asat/(last.plaq*Math.sqrt(last.alat));
   fib=`<div class="stat"><span class="small muted">FIB-4 (dernier bilan, 52 ans)</span><b class="num">${f.toFixed(2)}</b><span class="small muted">${f<1.3?'Risque de fibrose faible':f<2.67?'Zone intermédiaire : un test complémentaire est utile':'Risque élevé : à voir vite avec ton médecin'}</span></div>`}

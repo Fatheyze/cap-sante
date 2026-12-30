@@ -745,6 +745,7 @@ function viewSuivi(){const m=state.meta,lw=lastWeight(),bmi=lw.w/((m.height/100)
   <div class="grid3"><label class="f">ASAT<input id="las" type="number" inputmode="numeric"></label><label class="f">Plaquettes<input id="lpl" type="number" inputmode="numeric"></label><label class="f">Créatinine<input id="lcr" type="number" inputmode="numeric"></label></div>
   <button class="line" data-act="addlab">Ajouter un bilan</button>
   <span class="small muted">Les normes varient selon le laboratoire. Ton médecin interprète les résultats.</span></div>
+ ${viewToux()}
  ${viewMedical()}
  ${syncHtml()}
  </div>`}
@@ -833,6 +834,17 @@ async function labPdf(file){const msg=$('#labmsg');msg.textContent='Lecture du P
 /* ---------- suivi médical (données locales, jamais synchronisées) ---------- */
 const MEDSEED=['Rendez-vous avec le médecin traitant pour le bilan du foie','Échographie abdominale du foie','Test de fibrose : FIB-4 ou Fibroscan','Bilan hépatique de contrôle dans 3 mois','Vaccins et rappels à jour (à vérifier avec le médecin)'];
 function medical(){if(!state.meta.medical)state.meta.medical={bp:[],todo:MEDSEED.map((t,i)=>({id:'t'+i,t,done:false})),notes:''};return state.meta.medical}
+function viewToux(){const L=r=>r.map(([a,b])=>`<li><b>${a}</b>${b?` : ${b}`:''}</li>`).join('');
+ return `<details class="card"><summary>Toux et angine : aliments et soins naturels</summary>
+  <p class="small muted">La toux est un mécanisme naturel de défense : elle expulse les mucosités ou les agents irritants des voies respiratoires. Certains aliments, minéraux et soins naturels peuvent contribuer à soulager ce symptôme.</p>
+  <span class="eyebrow">Les fruits protecteurs</span><ul>${L([['Pomme','ses acides phénoliques soutiennent les voies respiratoires.'],['Orange','source de vitamine C, elle calme la toux et favorise l’expectoration.'],['Figue','adoucissante, elle contribue à apaiser les irritations de la gorge.']])}</ul>
+  <span class="eyebrow">Les légumes et leurs bienfaits</span><ul>${L([['Ail','allié contre les maladies respiratoires, il aide à apaiser les maux de gorge.'],['Oignon','ses composés soufrés contribuent à fluidifier les sécrétions.'],['Carotte','elle facilite l’expulsion des mucosités.'],['Poivron rouge et roquette','ils soutiennent les défenses naturelles.']])}</ul>
+  <span class="eyebrow">Autres soutiens naturels</span><ul>${L([['Orge','nutritive et adoucissante, elle aide à fortifier le corps.'],['Eau salée (saumure)','elle réduit les expectorations et fluidifie le mucus dans la gorge.'],['Lait de chamelle','riche en nutriments, il contribue à renforcer l’immunité.']])}</ul>
+  <span class="eyebrow">Soins et hygiène de vie</span><ul>${L([['Inhalations et vapeur du hammam','pour dégager les voies respiratoires.'],['Boire régulièrement de l’eau tiède',''],['Se reposer et rester au chaud',''],['Éviter l’exposition au froid',''],['Pratiquer la marche douce','']])}</ul>
+  <span class="eyebrow">Conseil pratique</span><p class="small">Associer des fruits et légumes protecteurs, des soins naturels (miel, inhalations, eau salée) et une bonne hygiène de vie permet de renforcer l’organisme et de soulager la toux.</p>
+  <p class="small"><b>Toux qui persiste, fièvre ou gêne pour respirer : consulte un professionnel de santé.</b></p>
+  <span class="eyebrow">Début d’angine : les remèdes naturels</span><ul>${L([['Le mélange','1 c. à soupe de miel, 1 c. à café d’huile de nigelle, du citron et un peu de vinaigre.'],['Propolis','de préférence en sirop, seule ou avec du miel.'],['Immunité','un champignon adaptogène comme le cordyceps, le reishi ou le maïtake.']])}</ul>
+  <p class="small"><b>Précaution : en cas de fièvre ou si ça ne passe pas en 2-3 jours, faire un test rapide en pharmacie. Une angine bactérienne se soigne par antibiotiques.</b></p></details>`}
 function viewMedical(){const md=medical(),bp=md.bp.slice().sort((a,b)=>a.d<b.d?1:-1),last=(state.meta.labs||[]).slice().sort((a,b)=>a.date<b.date?1:-1)[0];
  let fib='';if(last&&last.asat&&last.plaq&&last.alat){const f=52*last.asat/(last.plaq*Math.sqrt(last.alat));
   fib=`<div class="stat"><span class="small muted">FIB-4 (dernier bilan, 52 ans)</span><b class="num">${f.toFixed(2)}</b><span class="small muted">${f<1.3?'Risque de fibrose faible':f<2.67?'Zone intermédiaire : un test complémentaire est utile':'Risque élevé : à voir vite avec ton médecin'}</span></div>`}
